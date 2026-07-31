@@ -1,151 +1,145 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Image from 'next/image';
-import { ReadyToBook } from '@/components/ReadyToBook';
+import type { Metadata } from 'next';
+import { setRequestLocale } from 'next-intl/server';
+import { KiayaFooter } from '@/components/KiayaFooter';
+import { KiayaNav } from '@/components/KiayaNav';
 
-export async function generateMetadata(props: { params: Promise<{ locale: string }> }) {
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+/**
+ * Metadata generator for Terms & Conditions page.
+ * @param props Page props.
+ * @returns Metadata object.
+ */
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: 'TermsAndConditions' });
+  const isJa = locale === 'ja';
+
   return {
-    title: t('meta_title'),
-    description: t('meta_description'),
+    title: isJa ? '利用規約 — KIAYA Inc.' : 'Terms of Service — KIAYA Inc.',
+    description: isJa
+      ? 'KIAYA Inc.の利用規約。グループの輸送サービスの条件を定めています。'
+      : 'Terms and conditions governing the use of KIAYA Inc. holding company and operating brands.',
   };
 }
 
-export default async function TermsPage(props: { params: Promise<{ locale: string }> }) {
+/**
+ * Terms and Conditions page for KIAYA Inc.
+ * @param props Page props containing locale param.
+ * @returns React.ReactNode representing the terms page.
+ */
+export default async function TermsPage(props: PageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations('TermsAndConditions');
+  const isJa = locale === 'ja';
 
   return (
-    <div className="bg-white">
-      {/* ── Hero Header ── */}
-      <section className="relative flex min-h-[40vh] items-center justify-center overflow-hidden py-24">
+    <div style={{ background: 'var(--color-bg)', color: 'var(--color-text)' }}>
+      <KiayaNav />
+
+      {/* Hero Header */}
+      <section className="relative flex min-h-[40vh] items-center justify-center overflow-hidden pt-32 pb-20">
         <div className="absolute inset-0">
-          <Image
-            src="/assets/images/termsimage.jpg"
-            alt="Terms & Conditions Background"
-            fill
-            priority
-            className="object-cover object-center"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(245,183,50,0.06) 0%, transparent 70%)',
+            }}
           />
-          <div className="absolute inset-0 bg-black/75" />
         </div>
         <div className="relative z-10 w-full px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">
-            {t('page_title')}
+          <h1
+            className="mb-6 text-4xl font-light text-white sm:text-5xl md:text-6xl"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {isJa ? '利用規約' : 'Terms of Service'}
           </h1>
-          <p className="mx-auto max-w-2xl text-lg text-white/80 sm:text-xl">{t('page_subtitle')}</p>
+          <p className="mx-auto max-w-2xl text-base text-white/60">
+            {isJa ? '最終更新日：2025年1月' : 'Last updated: January 2025'}
+          </p>
         </div>
       </section>
 
-      {/* ── Content ── */}
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="space-y-10 text-base leading-relaxed text-slate-600">
+      {/* Content */}
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="space-y-12 text-sm leading-relaxed text-white/70">
           <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_1_title')}</h2>
-            <p>{t('section_1_desc_1')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_2_title')}</h2>
-            <p>{t('section_2_desc_1')}</p>
-            <p>{t('section_2_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_3_title')}</h2>
-            <p>{t('section_3_desc_1')}</p>
-            <p>{t('section_3_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_4_title')}</h2>
-            <p>{t('section_4_desc_1')}</p>
-            <p>{t('section_4_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_5_title')}</h2>
-            <p>{t('section_5_desc_1')}</p>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_5_li_1')}</li>
-              <li>{t('section_5_li_2')}</li>
-              <li>{t('section_5_li_3')}</li>
-              <li>{t('section_5_li_4')}</li>
-              <li>{t('section_5_li_5')}</li>
-            </ul>
-            <p className="pt-2">{t('section_5_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_6_title')}</h2>
-            <p>{t('section_6_desc_1')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_7_title')}</h2>
-            <p>{t('section_7_desc_1')}</p>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_7_li_1')}</li>
-              <li>{t('section_7_li_2')}</li>
-              <li>{t('section_7_li_3')}</li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_8_title')}</h2>
-            <p>{t('section_8_desc_1')}</p>
-            <p>{t('section_8_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_9_title')}</h2>
-            <p>{t('section_9_desc_1')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              {t('section_10_title')}
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              1. {isJa ? '規約の承諾' : 'Acceptance of Terms'}
             </h2>
-            <p>{t('section_10_desc_1')}</p>
-            <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50 p-6 text-slate-700 shadow-sm">
-              <p className="font-semibold text-slate-900">{t('section_10_company')}</p>
-              <p>{t('section_10_address')}</p>
-              <p className="mt-2">
-                {t('section_10_email')}
-                <a href="mailto:c.contact@kaiya.taxi" className="text-blue-600 hover:underline">
-                  c.contact@kaiya.taxi
-                </a>
-              </p>
-              <p>
-                {t('section_10_phone')}
-                <a href="tel:+818082938862" className="text-blue-600 hover:underline">
-                  +81 80-8293-8862
-                </a>
-              </p>
-            </div>
+            <p>
+              {isJa
+                ? 'KIAYA Inc.（以下「当社」）のウェブサイトおよびサービスをご利用いただくことで、本規約に同意したものとみなされます。本規約に同意いただけない場合は、当社のサービスのご利用をお控えください。'
+                : 'By accessing and using the services of KIAYA Inc. ("Company", "we", "us"), you agree to be bound by these Terms of Service. If you do not agree to all of these terms, please do not use our services.'}
+            </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              {t('section_11_title')}
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              2. {isJa ? 'サービス範囲' : 'Scope of Services'}
             </h2>
-            <p>{t('section_11_desc_1')}</p>
-            <div className="mt-6 rounded-lg bg-slate-100 p-4 text-sm font-medium text-slate-600">
-              {t('section_11_last_updated')}
-            </div>
-            <p className="pt-4 text-sm text-slate-500">{t('section_11_desc_2')}</p>
+            <p>
+              {isJa
+                ? '当社は持株会社であり、Kaiya TaxiおよびHokkaido Taxiを含む当社のグループブランドを通じて運営サービスを提供しています。個別の運行サービスには、それぞれの運送約款および規定が適用されます。'
+                : 'KIAYA Inc. is a holding company providing services through its operating brands, including Kaiya Taxi and Hokkaido Taxi. Individual bookings and transportation services are subject to their respective brand carriage contracts and regulations.'}
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              3. {isJa ? '適正使用' : 'Acceptable Use'}
+            </h2>
+            <p>
+              {isJa
+                ? '利用者は、本サイトおよびサービスを日本の法令および公序良俗に従って利用するものとします。不正なアクセス、データの改ざん、またはシステムへの負荷をかける行為は固く禁じられています。'
+                : 'You agree to use our website and services only for lawful purposes. Any unauthorized use, hacking attempt, data harvesting, or action causing system overload is strictly prohibited.'}
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              4. {isJa ? '免責事項' : 'Disclaimer of Warranties'}
+            </h2>
+            <p>
+              {isJa
+                ? '当社のサービスおよびウェブサイトの情報は、現状有姿のまま提供されます。細心の注意を払っておりますが、情報の完全性や正確性について明示的または黙示的な保証を行うものではありません。'
+                : 'Our website content and services are provided on an "as is" and "as available" basis. While we strive for accuracy, KIAYA Inc. makes no warranties, expressed or implied, regarding reliability, uptime, or correctness.'}
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              5. {isJa ? '準拠法および管轄裁判所' : 'Governing Law'}
+            </h2>
+            <p>
+              {isJa
+                ? '本規約の解釈および適用は日本法に準拠するものとし、本規約に関して生じる一切の紛争については、札幌地方裁判所を第一審の専属的合意管轄裁判所とします。'
+                : 'These terms shall be governed by and construed in accordance with the laws of Japan. Any disputes arising in connection with these terms shall be subject to the exclusive jurisdiction of the Sapporo District Court.'}
+            </p>
           </div>
         </div>
       </section>
 
-      <ReadyToBook
-        title={t('cta_title')}
-        description={t('cta_desc')}
-        ctaLabel={t('cta_button')}
-        ctaHref="/#contact"
-      />
+      <KiayaFooter />
     </div>
   );
 }

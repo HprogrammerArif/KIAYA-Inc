@@ -1,186 +1,145 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Image from 'next/image';
-import { ReadyToBook } from '@/components/ReadyToBook';
+import type { Metadata } from 'next';
+import { setRequestLocale } from 'next-intl/server';
+import { KiayaFooter } from '@/components/KiayaFooter';
+import { KiayaNav } from '@/components/KiayaNav';
 
-export async function generateMetadata(props: { params: Promise<{ locale: string }> }) {
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+/**
+ * Metadata generator for Privacy Policy page.
+ * @param props Page props.
+ * @returns Metadata object.
+ */
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: 'PrivacyPolicy' });
+  const isJa = locale === 'ja';
+
   return {
-    title: t('meta_title'),
-    description: t('meta_description'),
+    title: isJa ? 'プライバシーポリシー — KIAYA Inc.' : 'Privacy Policy — KIAYA Inc.',
+    description: isJa
+      ? 'KIAYA Inc.のプライバシーポリシー。個人情報の取扱について定めています。'
+      : 'Privacy policy governing the collection, use, and protection of personal data by KIAYA Inc. and its brands.',
   };
 }
 
-export default async function PrivacyPage(props: { params: Promise<{ locale: string }> }) {
+/**
+ * Privacy Policy page for KIAYA Inc.
+ * @param props Page props containing locale param.
+ * @returns React.ReactNode representing the privacy page.
+ */
+export default async function PrivacyPage(props: PageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations('PrivacyPolicy');
+  const isJa = locale === 'ja';
 
   return (
-    <div className="bg-white">
-      {/* ── Hero Header ── */}
-      <section className="relative flex min-h-[40vh] items-center justify-center overflow-hidden py-24">
+    <div style={{ background: 'var(--color-bg)', color: 'var(--color-text)' }}>
+      <KiayaNav />
+
+      {/* Hero Header */}
+      <section className="relative flex min-h-[40vh] items-center justify-center overflow-hidden pt-32 pb-20">
         <div className="absolute inset-0">
-          <Image
-            src="/assets/images/termsimage.jpg"
-            alt="Privacy Policy Background"
-            fill
-            priority
-            className="object-cover object-center"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(245,183,50,0.06) 0%, transparent 70%)',
+            }}
           />
-          <div className="absolute inset-0 bg-black/75" />
         </div>
         <div className="relative z-10 w-full px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">
-            {t('page_title')}
+          <h1
+            className="mb-6 text-4xl font-light text-white sm:text-5xl md:text-6xl"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {isJa ? 'プライバシーポリシー' : 'Privacy Policy'}
           </h1>
-          <p className="mx-auto max-w-2xl text-lg text-white/80 sm:text-xl">{t('page_subtitle')}</p>
+          <p className="mx-auto max-w-2xl text-base text-white/60">
+            {isJa ? '最終更新日：2025年1月' : 'Last updated: January 2025'}
+          </p>
         </div>
       </section>
 
-      {/* ── Content ── */}
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="space-y-10 text-base leading-relaxed text-slate-600">
+      {/* Content */}
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="space-y-12 text-sm leading-relaxed text-white/70">
           <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_1_title')}</h2>
-            <p>{t('section_1_desc_1')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_2_title')}</h2>
-            <p>{t('section_2_desc_1')}</p>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_2_li_1')}</li>
-              <li>{t('section_2_li_2')}</li>
-              <li>{t('section_2_li_3')}</li>
-              <li>{t('section_2_li_4')}</li>
-              <li>{t('section_2_li_5')}</li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_3_title')}</h2>
-            <p>{t('section_3_desc_1')}</p>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_3_li_1')}</li>
-              <li>{t('section_3_li_2')}</li>
-              <li>{t('section_3_li_3')}</li>
-              <li>{t('section_3_li_4')}</li>
-              <li>{t('section_3_li_5')}</li>
-              <li>{t('section_3_li_6')}</li>
-              <li>{t('section_3_li_7')}</li>
-              <li>{t('section_3_li_8')}</li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_4_title')}</h2>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_4_li_1')}</li>
-              <li>{t('section_4_li_2')}</li>
-              <li>{t('section_4_li_3')}</li>
-            </ul>
-            <p className="pt-2">{t('section_4_desc_1')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_5_title')}</h2>
-            <p>{t('section_5_desc_1')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_6_title')}</h2>
-            <p>{t('section_6_desc_1')}</p>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_6_li_1')}</li>
-              <li>{t('section_6_li_2')}</li>
-              <li>{t('section_6_li_3')}</li>
-              <li>{t('section_6_li_4')}</li>
-            </ul>
-            <p className="pt-2">{t('section_6_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_7_title')}</h2>
-            <p>{t('section_7_desc_1')}</p>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_7_li_1')}</li>
-              <li>{t('section_7_li_2')}</li>
-              <li>{t('section_7_li_3')}</li>
-              <li>{t('section_7_li_4')}</li>
-            </ul>
-            <p className="pt-2">{t('section_7_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_8_title')}</h2>
-            <p>{t('section_8_desc_1')}</p>
-            <ul className="list-inside list-disc space-y-2 pl-4">
-              <li>{t('section_8_li_1')}</li>
-              <li>{t('section_8_li_2')}</li>
-              <li>{t('section_8_li_3')}</li>
-              <li>{t('section_8_li_4')}</li>
-              <li>{t('section_8_li_5')}</li>
-            </ul>
-            <p className="pt-2">{t('section_8_desc_2')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{t('section_9_title')}</h2>
-            <p>{t('section_9_desc_1')}</p>
-          </div>
-
-          <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              {t('section_10_title')}
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              1. {isJa ? '個人情報の収集' : 'Collection of Information'}
             </h2>
-            <p>{t('section_10_desc_1')}</p>
+            <p>
+              {isJa
+                ? '当社および運営ブランド（Kaiya Taxi, Hokkaido Taxi）は、予約手続き、お問合せへの対応、およびサービスの安全な提供のため、氏名、連絡先（電話番号、メールアドレス）、送迎場所、決済情報などの個人情報を収集します。'
+                : 'We and our operating brands (Kaiya Taxi, Hokkaido Taxi) collect personal information, including names, contact details (email, phone number), locations, and payment details to process bookings, respond to enquiries, and deliver safe transportation services.'}
+            </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              {t('section_11_title')}
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              2. {isJa ? '情報の利用目的' : 'Use of Information'}
             </h2>
-            <p>{t('section_11_desc_1')}</p>
-            <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50 p-6 text-slate-700 shadow-sm">
-              <p className="font-semibold text-slate-900">{t('section_11_company')}</p>
-              <p>{t('section_11_address')}</p>
-              <p className="mt-2">
-                {t('section_11_email')}
-                <a href="mailto:c.contact@kaiya.taxi" className="text-blue-600 hover:underline">
-                  c.contact@kaiya.taxi
-                </a>
-              </p>
-              <p>
-                {t('section_11_phone')}
-                <a href="tel:+818082938862" className="text-blue-600 hover:underline">
-                  +81 80-8293-8862
-                </a>
-              </p>
-            </div>
+            <p>
+              {isJa
+                ? '収集した情報は、主に予約の処理、運行管理、カスタマーサポート、緊急連絡、およびサービス改善のための分析のみに利用します。目的外での利用はいたしません。'
+                : 'We use the collected information primarily to manage bookings, track operations, communicate support, send updates, and analyze aggregate metrics to improve our group offerings.'}
+            </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              {t('section_12_title')}
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              3. {isJa ? '情報の第三者提供' : 'Information Sharing'}
             </h2>
-            <p>{t('section_12_desc_1')}</p>
-            <div className="mt-6 rounded-lg bg-slate-100 p-4 text-sm font-medium text-slate-600">
-              {t('section_12_last_updated')}
-            </div>
-            <p className="pt-4 text-sm text-slate-500">{t('section_12_desc_2')}</p>
+            <p>
+              {isJa
+                ? '当社は、利用者の事前の同意がある場合、または法令に基づく場合を除き、個人情報を第三者に提供または開示することはありません。'
+                : 'We do not sell or trade your personal information. We only share details with trusted partners who assist in processing payments or operating vehicles under strict confidentiality agreements, or as required by law.'}
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              4. {isJa ? 'データセキュリティ' : 'Data Security'}
+            </h2>
+            <p>
+              {isJa
+                ? '当社は、個人情報への不正アクセス、紛失、破壊、改ざん、および漏洩を防止するため、合理的な技術的・組織的安全対策を講じています。'
+                : 'We implement industry-standard administrative and technical security measures to safeguard your personal data against unauthorized access, loss, alteration, or disclosure.'}
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h2
+              className="text-2xl font-light text-white"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              5. {isJa ? 'お問合せ先' : 'Contact Information'}
+            </h2>
+            <p>
+              {isJa
+                ? '個人情報の開示、訂正、削除に関するご請求、または当社のプライバシーポリシーに関するご質問は、当社窓口（c.contact@kaiya.taxi）までご連絡ください。'
+                : 'If you have any questions about this Privacy Policy or wish to request deletion or correction of your personal data, please contact our privacy compliance desk at c.contact@kaiya.taxi.'}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* ── Help / Contact CTA ── */}
-      <ReadyToBook
-        title={t('cta_title')}
-        description={t('cta_desc')}
-        ctaLabel={t('cta_button')}
-        ctaHref="/#contact"
-      />
+      <KiayaFooter />
     </div>
   );
 }

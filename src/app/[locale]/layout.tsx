@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
-import { Inter } from 'next/font/google';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { routing } from '@/libs/I18nRouting';
 import { getBaseUrl } from '@/utils/Helpers';
@@ -10,43 +10,40 @@ import '@/styles/global.css';
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
+  variable: '--font-inter',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
 });
 
 const baseUrl = getBaseUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  applicationName: 'Kaiya Taxi',
-  authors: [{ name: 'Kaiya Taxi' }],
+  applicationName: 'KIAYA Inc.',
+  authors: [{ name: 'KIAYA Inc.' }],
   keywords: [
+    'KIAYA Inc.',
+    'Kaiya Group',
+    'Japan transportation company',
+    'Hokkaido transportation group',
+    'private transfer Japan',
+    'Kaiya Taxi',
     'Hokkaido Taxi',
-    'Hokkaido Private Transfer',
-    'New Chitose Airport Transfer',
-    'Hokkaido Airport Transfer',
-    'Private Taxi Hokkaido',
-    'Hokkaido Transportation Service',
-    'Chitose Taxi Service',
-    'Hokkaido Chauffeur Service',
-    'Hokkaido Car Service',
-    'Hokkaido Private Driver',
-    'Niseko Transfer',
-    'Sapporo Airport Transfer',
-    'Furano Transfer',
-    'Otaru Transfer',
-    'Rusutsu Transfer',
-    'Kiroro Transfer',
-    'Lake Toya Transfer',
-    'Noboribetsu Transfer',
-    'Hokkaido Ski Resort Transfer',
-    'New Chitose Airport Taxi',
-    'Hokkaido Sightseeing Taxi',
-    'Hokkaido Day Tour Transportation',
-    'Hokkaido Luxury Transfer',
-    'Hokkaido English Speaking Driver',
-    'Hokkaido Chinese Speaking Driver',
+    'Japan chauffeur company',
+    'licensed taxi company Japan',
+    'premium transportation Hokkaido',
+    'airport transfer Japan',
+    'corporate transportation Japan',
+    'kaiya.co.jp',
   ],
   description:
-    'Kaiya Taxi provides professional airport transfers, private transportation, and sightseeing services across Hokkaido, connecting travelers to destinations safely, comfortably, and reliably.',
+    "KIAYA Inc. is Japan's trusted licensed transportation group — parent company of Kaiya Taxi and Hokkaido Taxi. Delivering safe, reliable, and premium private travel across Hokkaido since 2018.",
   icons: [
     {
       rel: 'apple-touch-icon',
@@ -60,16 +57,16 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: 'website',
-    siteName: 'Kaiya Taxi',
+    siteName: 'KIAYA Inc.',
     locale: 'en',
     description:
-      'Kaiya Taxi provides professional airport transfers, private transportation, and sightseeing services across Hokkaido, connecting travelers to destinations safely, comfortably, and reliably.',
+      "KIAYA Inc. is Japan's trusted licensed transportation group — parent company of Kaiya Taxi and Hokkaido Taxi.",
     images: [
       {
         url: '/assets/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Kaiya — Premium Private Travel in Hokkaido',
+        alt: "KIAYA Inc. — Japan's Premier Private Transportation Group",
       },
     ],
   },
@@ -111,7 +108,10 @@ export default async function RootLayout(props: {
 
   return (
     <html lang={locale}>
-      <body className={inter.className} suppressHydrationWarning>
+      <body
+        className={`${inter.variable} ${cormorant.variable} ${inter.className}`}
+        suppressHydrationWarning
+      >
         <NextIntlClientProvider>{props.children}</NextIntlClientProvider>
       </body>
     </html>

@@ -8,6 +8,8 @@ const config: KnipConfig = {
     'src/libs/ApiClient.ts',
     'src/libs/DB.ts',
     'src/utils/DBConnection.ts',
+    'src/libs/I18nNavigation.ts',
+    'src/libs/Auth.ts',
   ],
   // Dependencies to ignore during analysis
   ignoreDependencies: [

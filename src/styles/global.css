@@ -2,50 +2,84 @@
 
 @import 'tailwindcss';
 
+/* ── Design Tokens ────────────────────────────────────────────────── */
+:root {
+  --color-bg: #08080e;
+  --color-surface: #111118;
+  --color-surface-2: #1a1a26;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-gold: rgba(245, 183, 50, 0.25);
+
+  --color-gold: #f5b732;
+  --color-gold-light: #fecf6a;
+  --color-gold-dark: #c48a10;
+  --color-gold-muted: rgba(245, 183, 50, 0.12);
+
+  --color-text: #f5f0e8;
+  --color-text-muted: rgba(245, 240, 232, 0.55);
+  --color-text-faint: rgba(245, 240, 232, 0.3);
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
   }
 }
 
 /* ── Scroll-reveal animation system ──────────────────────────────── */
-
-/* Fade up (default) */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(32px);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.7s var(--ease-spring),
+    transform 0.7s var(--ease-spring);
 }
 
-/* Slide in from left */
 .reveal-left {
   opacity: 0;
-  transform: translateX(-36px);
+  transform: translateX(-40px);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.7s var(--ease-spring),
+    transform 0.7s var(--ease-spring);
 }
 
-/* Slide in from right */
 .reveal-right {
   opacity: 0;
-  transform: translateX(36px);
+  transform: translateX(40px);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.7s var(--ease-spring),
+    transform 0.7s var(--ease-spring);
 }
 
-/* Plain fade */
 .reveal-fade {
   opacity: 0;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.7s var(--ease-spring);
 }
 
-/* Visible state — applied by IntersectionObserver */
 .reveal.visible,
 .reveal-left.visible,
 .reveal-right.visible,
@@ -54,7 +88,7 @@
   transform: none;
 }
 
-/* Stagger delay helpers */
+/* Stagger delays */
 .delay-100 {
   transition-delay: 100ms;
 }
@@ -79,8 +113,125 @@
 .delay-700 {
   transition-delay: 700ms;
 }
+.delay-800 {
+  transition-delay: 800ms;
+}
 
-/* Respect reduced-motion preference */
+/* ── Gold gradient text ───────────────────────────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 50%,
+    var(--color-gold-dark) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass card ───────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card-gold {
+  background: rgba(245, 183, 50, 0.06);
+  border: 1px solid var(--color-border-gold);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Stat count-up animation ──────────────────────────────────────── */
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stat-animate {
+  animation: count-in 0.6s var(--ease-spring) both;
+}
+
+/* ── Hero gradient mesh ───────────────────────────────────────────── */
+@keyframes mesh-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 15px) scale(0.98);
+  }
+}
+
+.mesh-blob {
+  animation: mesh-drift 18s ease-in-out infinite;
+}
+
+.mesh-blob-2 {
+  animation: mesh-drift 22s ease-in-out infinite reverse;
+}
+
+/* ── Subtle shimmer for gold elements ─────────────────────────────── */
+@keyframes gold-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-gold-dark) 0%,
+    var(--color-gold) 40%,
+    var(--color-gold-light) 50%,
+    var(--color-gold) 60%,
+    var(--color-gold-dark) 100%
+  );
+  background-size: 200% auto;
+  animation: gold-shimmer 4s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Line decoration ──────────────────────────────────────────────── */
+.gold-line {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-dark);
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .reveal-left,
@@ -89,5 +240,12 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .mesh-blob,
+  .mesh-blob-2 {
+    animation: none;
+  }
+  .gold-shimmer {
+    animation: none;
   }
 }

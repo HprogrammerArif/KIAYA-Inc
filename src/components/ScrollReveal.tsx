@@ -1,25 +1,22 @@
 'use client';
 
-import * as React from 'react';
-
-type Animation = 'up' | 'left' | 'right' | 'fade';
+import { useEffect, useRef } from 'react';
 
 type ScrollRevealProps = {
   children: React.ReactNode;
-  animation?: Animation;
-  delay?: 0 | 100 | 150 | 200 | 300 | 400 | 500 | 600 | 700;
-  threshold?: number;
+  animation?: 'up' | 'left' | 'right' | 'fade';
+  delay?: 0 | 100 | 150 | 200 | 300 | 400 | 500 | 600 | 700 | 800;
   className?: string;
 };
 
-const animationClass: Record<Animation, string> = {
+const animationClass: Record<NonNullable<ScrollRevealProps['animation']>, string> = {
   up: 'reveal',
   left: 'reveal-left',
   right: 'reveal-right',
   fade: 'reveal-fade',
 };
 
-const delayClass: Record<number, string> = {
+const delayClass: Record<NonNullable<ScrollRevealProps['delay']>, string> = {
   0: '',
   100: 'delay-100',
   150: 'delay-150',
@@ -29,40 +26,54 @@ const delayClass: Record<number, string> = {
   500: 'delay-500',
   600: 'delay-600',
   700: 'delay-700',
+  800: 'delay-800',
 };
 
 /**
- * Wraps children and triggers a CSS reveal animation when the element
- * enters the viewport using IntersectionObserver.
+ * Wraps children with an IntersectionObserver-driven scroll-reveal animation.
+ * Uses CSS classes from global.css (.reveal, .reveal-left, etc.)
+ *
+ * @param props The props for the component.
+ * @returns The React element.
  */
-export const ScrollReveal = (props: ScrollRevealProps): React.ReactNode => {
-  const ref = React.useRef<HTMLDivElement>(null);
+export const ScrollReveal = (props: ScrollRevealProps) => {
+  const ref = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const el = ref.current;
-    if (!el) {return;}
+    if (!el) {
+      return () => {
+        void 0;
+      };
+    }
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            el.classList.add('visible');
-            observer.unobserve(el);
-          }
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          el.classList.add('visible');
+          observer.disconnect();
         }
       },
-      { threshold: props.threshold ?? 0.12 },
+      { threshold: 0.12 },
     );
 
     observer.observe(el);
-    return () =>{  observer.disconnect(); };
-  }, [props.threshold]);
-
-  const anim = animationClass[props.animation ?? 'up'];
-  const delay = props.delay ? delayClass[props.delay] : '';
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   return (
-    <div ref={ref} className={[anim, delay, props.className].filter(Boolean).join(' ')}>
+    <div
+      ref={ref}
+      className={[
+        animationClass[props.animation ?? 'up'],
+        props.delay ? delayClass[props.delay] : '',
+        props.className ?? '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       {props.children}
     </div>
   );
